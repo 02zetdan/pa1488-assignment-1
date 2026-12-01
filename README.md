@@ -16,9 +16,7 @@ This repository is QuoteFinder, a small web application that finds sentences in 
 
 ### Your own copy
 
-1. Click **Use this template** on GitHub and create your own repository.
-2. Make your copy **private**.
-3. Add the teachers as collaborators: [TEACHER GITHUB ACCOUNTS].
+Click **Use this template** on GitHub and create your own repository.
 
 Never commit Secret files with real passwords (see `k8s/README.md`).
 
