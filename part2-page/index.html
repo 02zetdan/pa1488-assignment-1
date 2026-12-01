@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Quote Finder App</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <script defer src="/js/main.js"></script>
+</head>
+<body>
+  <div class="LogoBox"><img class="Logo" src="/images/logo.png" alt="QuoteFinder"></div>
+  <div class="LogoSpacer"></div>
+  <div class="SearchBox">
+    <span class="label">Enter Words:</span>
+    <input id="search" type="search" placeholder="words (in order) to search for">
+  </div>
+  <div class="SearchResults">
+    <h2 id="SearchStatus"></h2>
+    <div id="Results"></div>
+    <div id="Texts"><h2>Available Texts</h2><ul id="TextList"></ul></div>
+  </div>
+  <div class="SearchBox">
+    <div class="label">Title: <input id="texttitle" placeholder="Title of the text"></div>
+    <div class="label">URL: <input id="texturl" type="text" placeholder="URL of text to add to database"></div>
+    <div><input id="addtextbutton" type="button" value="Add"></div>
+    <div id="Status"></div>
+  </div>
+  <div class="FooterSpacer"></div>
+  <div class="Footer">Quote Finder App -- Copyright 2022 <a href="mailto:Mikael.Svahnberg@bth.se">Mikael Svahnberg</a> -- Version __VERSION__</div>
+</body>
+</html>

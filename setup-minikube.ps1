@@ -1,5 +1,5 @@
 # Starts the local Kubernetes cluster used in the assignment.
-# Calico enforces the NetworkPolicy in ticket 5.
+# It uses the Calico network plugin and the metrics server (for kubectl top and autoscaling).
 $ErrorActionPreference = "Stop"
 
 # Check the tools the assignment needs before starting anything.

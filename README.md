@@ -29,6 +29,8 @@ Never commit Secret files with real passwords (see `k8s/README.md`).
    docker compose up --build
    ```
    Open <http://localhost:8080/add>, leave both fields empty and press **Add**. Then search for `prince` on <http://localhost:8080/>. Stop it with `Ctrl+C` and `docker compose down`.
+
+   If gutenberg.org does not respond, enter the title `War and Peace` and the URL `https://mirror.csclub.uwaterloo.ca/gutenberg/2/6/0/2600/2600-0.txt` instead.
 2. Start the Kubernetes cluster:
    ```
    ./setup-minikube.sh            # Linux and macOS
@@ -42,7 +44,7 @@ Never commit Secret files with real passwords (see `k8s/README.md`).
    You should see CPU and memory numbers, not an error.
 4. Check that the cluster can pull the assignment's images:
    ```
-   minikube ssh -- sudo crictl pull ghcr.io/02zetdan/pa1488-loadgen:1.0
+   minikube ssh -- sudo crictl pull ghcr.io/02zetdan/pa1488-loadgen:1.1
    ```
    It should end with `Image is up to date for sha256:…`. If it says it cannot resolve a host name, see "If images cannot be pulled" below. `403 Forbidden` means the image is missing or not public; tell the teachers.
 5. Go to ticket 1 in `TICKETS.md`.
@@ -52,6 +54,8 @@ Never commit Secret files with real passwords (see `k8s/README.md`).
 | Path | What it is |
 | --- | --- |
 | `TICKETS.md` | The tickets. Do them in order. |
+| `API.md` | The API of the rebuilt QuoteFinder in Part 2 |
+| `part2-page/` | The browser page for Part 2, already using `API.md` |
 | `TICKET_LOG.md` | Template for your ticket log |
 | `MEMO.md` | Template for your memo |
 | `QFApp/`, `QFWorker/` | Source code of the two QuoteFinder services |
@@ -63,6 +67,8 @@ Never commit Secret files with real passwords (see `k8s/README.md`).
 | `evidence/` | Put your evidence here, one folder per ticket |
 
 ## Architecture
+
+This is the design you run in Part 1. In Part 2 you rebuild it behind the API in `API.md`.
 
 | Service | What it does | Port |
 | --- | --- | --- |
@@ -89,6 +95,8 @@ Never commit Secret files with real passwords (see `k8s/README.md`).
 
 ## Health endpoints
 
+These are QFApp's and QFWorker's, as given. In Part 2, `API.md` says what every service needs.
+
 | Endpoint | Meaning |
 | --- | --- |
 | `GET /healthz` | The process is alive. |
@@ -109,7 +117,7 @@ A Service of type `NodePort` is reachable on the node's IP address. How you get 
 | Linux, docker driver | `http://$(minikube ip):<nodePort>` works directly. |
 | macOS or Windows, docker driver | The node IP is not reachable from the host. Run `minikube service <service-name> --url` and keep that terminal open while you use the URL it prints, or use `kubectl port-forward service/<service-name> 8080:3000` and open `http://localhost:8080`. |
 
-`kubectl port-forward` goes to a single pod, so do not use it to test anything about several replicas (ticket 7). Use `minikube service` or the node IP for that.
+`kubectl port-forward` goes to a single pod, so do not use it to test anything about several replicas (ticket 4). Use `minikube service` or the node IP for that.
 
 ### If images cannot be pulled
 
@@ -138,9 +146,9 @@ Then use `imagePullPolicy: IfNotPresent` for that image.
 
 ## Load generator
 
-`loadgen-job.yaml` runs the load generator as a Kubernetes Job. Set `TARGET_URL` in the file to your QFApp Service. See the comments in the file.
+`loadgen-job.yaml` runs the load generator as a Kubernetes Job. `MODE=socketio` (the default) drives the Part 1 design through socket.io, and `MODE=rest` drives the API in `API.md`. Set `TARGET_URL` in the file to your QFApp Service, or in Part 2 to your entry point. See the comments in the file.
 
-`tools/measure.py` runs the Job and records the replicas and `kubectl top` while it runs. `tools/requested-average.py` turns such a run into average use and requested resources per phase. You need both for ticket 8; see `tools/README.md`. Both need Python 3.8 or later.
+`tools/measure.py` runs the Job and records the replicas and `kubectl top` while it runs. `tools/requested-average.py` turns such a run into average use and requested resources per phase. You need both for tickets 1 and 6; see `tools/README.md`. Both need Python 3.8 or later.
 
 ## Licence
 

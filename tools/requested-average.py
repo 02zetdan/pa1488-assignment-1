@@ -6,11 +6,11 @@ Usage (from the starter folder):
 
 It prints:
   1. Average use per pod, per Deployment and phase, from the `kubectl top` samples.
-     Ticket 8's rule compares your requests with the peak-phase numbers.
+     Ticket 6's rule compares your requests with the peak-phase numbers.
   2. Requested CPU and memory per phase: the requests per replica (read when the run started)
      times the number of ready replicas, averaged over the samples taken in that phase.
      That is how replica changes made by an autoscaler are counted.
-  3. The average of the phases, which is the number ticket 8 asks you to cut.
+  3. The average of the phases, which is the number ticket 6 asks you to cut.
      With a baseline run folder as the second argument, it also prints the cut in percent.
 
 The load generator's own pod is not counted. Needs Python 3.8 or later; it reads files only.

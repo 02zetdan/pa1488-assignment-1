@@ -1,6 +1,6 @@
 # Measuring tools
 
-Two small scripts for ticket 8, also useful for ticket 2. They need **Python 3.8 or later** and `kubectl` pointing at your minikube cluster, and nothing else. On Windows, run them with `python` or `py` instead of `python3`.
+Two small scripts for the baseline in ticket 1 and the comparison in ticket 6. They need **Python 3.8 or later** and `kubectl` pointing at your minikube cluster, and nothing else. On Windows, run them with `python` or `py` instead of `python3`.
 
 Run both from the starter folder.
 
@@ -35,7 +35,7 @@ python3 tools/requested-average.py runs/reduced runs/baseline
 ```
 
 The script prints three things:
-- **Average use per pod** per Deployment and phase, next to the request per replica. In the peak phase, a request below the average use is marked, because that breaks ticket 8's rule.
+- **Average use per pod** per Deployment and phase, next to the request per replica. In the peak phase, a request below the average use is marked, because that breaks ticket 6's rule.
 - **Requested CPU and memory per phase**: the requests per replica times the number of replicas that were ready, averaged over the samples in that phase. When an autoscaler changes the number of workers, this follows it.
 - **The average of the phases**, and, when you also give a baseline folder, **the cut in percent**.
 

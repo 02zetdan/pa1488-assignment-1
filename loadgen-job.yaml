@@ -7,6 +7,9 @@
 # Phases: idle = one search every IDLE_INTERVAL_S seconds; peak = PEAK_USERS users who each search,
 # read the results for about PEAK_THINK_S seconds and search again. The users join over the first
 # PEAK_RAMP_S seconds of the peak. With the defaults the peak is about 4 to 5 searches per second.
+#
+# MODE picks the design under load: "socketio" for today's QuoteFinder (Part 1), "rest" for
+# the rebuilt one, which offers the API in API.md (Part 2). Both modes print the same summary.
 apiVersion: batch/v1
 kind: Job
 metadata:
@@ -18,12 +21,14 @@ spec:
       restartPolicy: Never
       containers:
       - name: loadgen
-        image: ghcr.io/02zetdan/pa1488-loadgen:1.0
+        image: ghcr.io/02zetdan/pa1488-loadgen:1.1
         imagePullPolicy: IfNotPresent
         env:
+        - name: MODE
+          value: "socketio"              # "socketio" (Part 1) or "rest" (Part 2)
         - name: TARGET_URL
-          value: "http://qfapp-service:3000"   # change to the name and port of your QFApp Service
-        - name: TRANSPORTS
+          value: "http://qfapp-service:3000"   # socketio: your QFApp Service. rest: your entry point, e.g. the Ingress controller's Service
+        - name: TRANSPORTS               # used only with MODE=socketio
           value: "polling,websocket"   # like a browser: starts with HTTP long-polling, then upgrades.
                                        # Must match the transports your QFApp browser client uses ("polling", "websocket" or both).
         - name: PHASES
